@@ -1,0 +1,151 @@
+const entrenamiento = require('../modelo/ejerciciosModelo');
+
+function mostrarEjercicios(req, res) {
+  try {
+    const ejercicios = entrenamiento.traerEjercicios();
+    res.status(200).json(ejercicios);
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al obtener ejercicios', error: error.message });
+  }
+}
+
+function mostrarEjerciciosMusculo(req, res) {
+  try {
+    const musculo = req.params.musculo.toLowerCase();
+    const ejerciciosMusculo = entrenamiento.traerEjerciciosMusculo(musculo);
+
+    if (ejerciciosMusculo.length > 0) {
+      res.status(200).json(ejerciciosMusculo);
+    } else {
+      res.status(404).json({ mensaje: 'No se encontraron ejercicios para ese músculo' });
+    }
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al filtrar ejercicios por músculo', error: error.message });
+  }
+}
+
+function mostrarEjerciciosDificultad(req, res) {
+  try {
+    const dificultad = req.params.dificultad.toLowerCase();
+    const ejerciciosDificultad = entrenamiento.traerEjerciciosDificultad(dificultad);
+
+    if (ejerciciosDificultad.length > 0) {
+      res.status(200).json(ejerciciosDificultad);
+    } else {
+      res.status(404).json({ mensaje: 'No se encontraron ejercicios con esa dificultad' });
+    }
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al filtrar ejercicios por dificultad', error: error.message });
+  }
+}
+
+function mostrarEjerciciosQuery(req, res) {
+  try {
+    let ejercicios = entrenamiento.traerEjercicios();
+    const { musculo, dificultad } = req.query;
+
+    if (musculo) {
+      ejercicios = ejercicios.filter(e => e.musculo.toLowerCase() === musculo.toLowerCase());
+    }
+
+    if (dificultad) {
+      ejercicios = ejercicios.filter(e => e.dificultad.toLowerCase() === dificultad.toLowerCase());
+    }
+
+    res.status(200).json(ejercicios);
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al filtrar ejercicios', error: error.message });
+  }
+}
+
+function mostrarEjercicioPorId(req, res) {
+  try {
+    const id = parseInt(req.params.id);
+    const ejercicio = entrenamiento.traerEjercicios().find(e => e.id === id);
+
+    if (ejercicio) {
+      res.status(200).json(ejercicio);
+    } else {
+      res.status(404).json({ mensaje: 'Ejercicio no encontrado' });
+    }
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al obtener ejercicio', error: error.message });
+  }
+}
+
+function agregarEjercicio(req, res) {
+  try {
+    const nuevoEjercicio = req.body;
+
+    // Normalizar strings
+    ['nombre', 'musculo', 'dificultad', 'tipo'].forEach(campo => {
+      if (nuevoEjercicio[campo]) nuevoEjercicio[campo] = nuevoEjercicio[campo].trim();
+    });
+
+    // Verificar duplicado
+    const existe = entrenamiento.traerEjercicios().some(e =>
+      e.nombre.toLowerCase() === nuevoEjercicio.nombre.toLowerCase() &&
+      e.serie === nuevoEjercicio.serie &&
+      e.repeticiones === nuevoEjercicio.repeticiones
+    );
+
+    if (existe) {
+      return res.status(400).json({ mensaje: 'Ya existe un ejercicio con ese nombre, serie y repeticiones.' });
+    }
+
+    const creado = entrenamiento.agregarEjercicio(nuevoEjercicio);
+    res.status(201).json({ mensaje: 'Ejercicio agregado correctamente', creado });
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al agregar el ejercicio', error: error.message });
+  }
+}
+
+function modificarEjercicio(req, res) {
+  try {
+    const id = parseInt(req.params.id);
+    const nuevosDatos = req.body;
+
+    if (Object.keys(nuevosDatos).length === 0) {
+      return res.status(400).json({ mensaje: 'Debe enviar al menos un campo para actualizar' });
+    }
+
+    if (nuevosDatos.id) {
+      return res.status(400).json({ mensaje: 'No se puede modificar el ID del ejercicio' });
+    }
+
+    const actualizado = entrenamiento.modificarEjercicio(id, nuevosDatos);
+    if (actualizado) {
+      res.status(200).json({ mensaje: 'Ejercicio actualizado correctamente', actualizado });
+    } else {
+      res.status(404).json({ mensaje: 'Ejercicio no existente' });
+    }
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al actualizar ejercicio', error: error.message });
+  }
+}
+
+function eliminarEjercicio(req, res) {
+  try {
+    const id = parseInt(req.params.id);
+    const eliminado = entrenamiento.eliminarEjercicio(id);
+
+    if (eliminado) {
+      res.status(200).json({ mensaje: 'Ejercicio eliminado' });
+    } else {
+      res.status(404).json({ mensaje: 'Ejercicio no encontrado' });
+    }
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al eliminar ejercicio', error: error.message });
+  }
+}
+
+module.exports = {
+  mostrarEjercicios,
+  mostrarEjerciciosMusculo,
+  mostrarEjerciciosDificultad,
+  mostrarEjerciciosQuery,
+  mostrarEjercicioPorId,
+  agregarEjercicio,
+  modificarEjercicio,
+  eliminarEjercicio
+};

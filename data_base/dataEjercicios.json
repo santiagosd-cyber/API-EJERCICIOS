@@ -1,0 +1,110 @@
+[
+  {
+    "nombre": "sentadillas",
+    "musculo": "piernas",
+    "dificultad": "media",
+    "serie": 4,
+    "repeticiones": 12,
+    "descanso": 60,
+    "equipamiento": true,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 1
+  },
+  {
+    "nombre": "flexiones",
+    "musculo": "pecho",
+    "dificultad": "dificil",
+    "serie": 3,
+    "repeticiones": 10,
+    "descanso": 30,
+    "equipamiento": false,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 2
+  },
+  {
+    "nombre": "dominadas",
+    "musculo": "espalda",
+    "dificultad": "difícil",
+    "serie": 4,
+    "repeticiones": 8,
+    "descanso": 90,
+    "equipamiento": true,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 3
+  },
+  {
+    "nombre": "abdominales",
+    "musculo": "abdomen",
+    "dificultad": "media",
+    "serie": 4,
+    "repeticiones": 15,
+    "descanso": 60,
+    "equipamiento": false,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 4
+  },
+  {
+    "nombre": "burpees",
+    "musculo": "cuerpo completo",
+    "dificultad": "media",
+    "serie": 4,
+    "repeticiones": 15,
+    "descanso": 60,
+    "equipamiento": false,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 5
+  },
+  {
+    "nombre": "planchas",
+    "musculo": "core",
+    "dificultad": "fácil",
+    "serie": 3,
+    "repeticiones": 30,
+    "descanso": 30,
+    "equipamiento": false,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 6
+  },
+  {
+    "nombre": "zancadas",
+    "musculo": "piernas",
+    "dificultad": "media",
+    "serie": 4,
+    "repeticiones": 12,
+    "descanso": 60,
+    "equipamiento": false,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 7
+  },
+  {
+    "nombre": "curl de bíceps",
+    "musculo": "bíceps",
+    "dificultad": "fácil",
+    "serie": 3,
+    "repeticiones": 12,
+    "descanso": 30,
+    "equipamiento": true,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 8
+  },
+  {
+    "nombre": "press de hombros",
+    "musculo": "hombros",
+    "dificultad": "media",
+    "serie": 5,
+    "repeticiones": 10,
+    "descanso": 60,
+    "equipamiento": true,
+    "tipo": "fuerza",
+    "ayuda_entrenamiento": true,
+    "id": 9
+  }
+]

@@ -1,0 +1,28 @@
+const express = require('express');
+const router = express.Router();
+const ejerciciosControlador = require('../controlador/ejerciciosControlador');
+const { validateData, validarActualizar } = require('../middlewares/validateData');
+
+// Obtener todos los ejercicios
+router.get('/', ejerciciosControlador.mostrarEjercicios);
+
+// Filtrar por query (musculo y dificultad opcionales)
+router.get('/filtro/', ejerciciosControlador.mostrarEjerciciosQuery);
+
+// Obtener por músculo o dificultad
+router.get('/musculo/:musculo', ejerciciosControlador.mostrarEjerciciosMusculo);
+router.get('/dificultad/:dificultad', ejerciciosControlador.mostrarEjerciciosDificultad);
+
+// Obtener ejercicio por ID
+router.get('/:id', ejerciciosControlador.mostrarEjercicioPorId);
+
+// Crear un nuevo ejercicio
+router.post('/', validateData, ejerciciosControlador.agregarEjercicio);
+
+// Actualizar ejercicio (parcial permitido)
+router.put('/actualizar/:id', validarActualizar, ejerciciosControlador.modificarEjercicio);
+
+// Eliminar ejercicio
+router.delete('/eliminar/:id', ejerciciosControlador.eliminarEjercicio);
+
+module.exports = router;
